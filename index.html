@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>يوم الإسعاف العالمي</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; text-align: center; direction: rtl; margin: 0; padding: 0; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin: 20px auto; max-width: 980px; padding: 0 10px; }
+    .header .right-text, .header .left-text { font-size: 18px; color: #004080; font-weight: bold; line-height: 1.4; }
+    .header .right-text { text-align: right; direction: rtl; }
+    .header .left-text { text-align: left; direction: ltr; }
+    .header .logo img { max-height: 70px; }
+    .page { display: none; max-width: 800px; margin: 10px auto 40px; padding: 20px; background: #fff; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    video { width: 100%; border-radius: 12px; margin: 20px 0; }
+    .question { margin: 15px 0 5px; font-size: 18px; font-weight: bold; text-align: right; }
+    .options label { display: block; margin: 8px 0; padding: 8px; background: #e6f2ff; border-radius: 8px; cursor: pointer; transition: 0.15s; text-align: right; }
+    .options label:hover { background: #cce6ff; }
+    .buttons { margin-top: 20px; display: flex; justify-content: space-between; }
+    button { padding: 10px 20px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    .next { background: #0077cc; color: white; }
+    .prev { background: #999; color: white; }
+    .home { background: #28a745; color: white; }
+    .next:hover { background: #005fa3; }
+    .prev:hover { background: #777; }
+    .home:hover { background: #1e7e34; }
+    #result { font-size: 20px; font-weight: bold; margin-top: 20px; }
+    #result img { max-width: 100%; border-radius: 12px; margin-top: 15px; }
+    input[type="text"] { width: 80%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <div class="header">
+    <div class="right-text">
+      <div>هيئة الشارقة للتعليم الخاص</div>
+      <div>مدرسة الاستقلال الخاصة</div>
+    </div>
+    <div class="logo"><img src="1.jpg" alt="شعار المدرسة"></div>
+    <div class="left-text">
+      <div>Sharjah Private Education Authority</div>
+      <div>Alestiqlal Private School</div>
+    </div>
+  </div>
+
+  <!-- الصفحة 0: إدخال بيانات الطالب -->
+  <div class="page" id="page0">
+    <h1>👋 أهلاً بك</h1>
+    <p>الرجاء إدخال اسمك وصفك/شعبتك قبل البدء:</p>
+    <input type="text" id="studentName" placeholder="اسم الطالب">
+    <input type="text" id="studentClass" placeholder="الصف والشعبة">
+    <div class="buttons"><span></span><button class="next" onclick="startQuiz()">ابدأ ➡️</button></div>
+  </div>
+
+  <!-- الصفحة 1 -->
+  <div class="page" id="page1">
+    <h1>📌 يوم الإسعاف العالمي</h1>
+    <video controls id="v1"><source src="video1.mp4" type="video/mp4"></video>
+    <div class="question">1️⃣ لماذا تستخدم إبرة الحساسية؟</div>
+    <div class="options">
+      <label><input type="radio" name="q1" value="0"> نزلات البرد</label>
+      <label><input type="radio" name="q1" value="1"> حالات حساسية الدواء والطعام</label>
+      <label><input type="radio" name="q1" value="0"> لعلاج الجروح</label>
+    </div>
+    <div class="question">2️⃣ ما أهمية لزيق الجروح (الشريط اللاصق)؟</div>
+    <div class="options">
+      <label><input type="radio" name="q2" value="0"> للزينة فقط</label>
+      <label><input type="radio" name="q2" value="1"> لإغلاق الجروح وحمايتها</label>
+      <label><input type="radio" name="q2" value="0"> لتغطية العين</label>
+    </div>
+    <div class="buttons"><span></span><button class="next" onclick="nextPage()">التالي ➡️</button></div>
+  </div>
+
+  <!-- الصفحة 2 -->
+  <div class="page" id="page2">
+    <video controls id="v2"><source src="video2.mp4" type="video/mp4"></video>
+    <div class="question">3️⃣ أول خطوة عند معالجة جرح صغير؟</div>
+    <div class="options">
+      <label><input type="radio" name="q3" value="1"> غسل اليدين جيداً</label>
+      <label><input type="radio" name="q3" value="0"> وضع تراب على الجرح</label>
+      <label><input type="radio" name="q3" value="0"> تركه ينزف</label>
+    </div>
+    <div class="question">4️⃣ بعد تنظيف الجرح ماذا نفعل؟</div>
+    <div class="options">
+      <label><input type="radio" name="q4" value="1"> نغطيه بضماد نظيف</label>
+      <label><input type="radio" name="q4" value="0"> نتركه مكشوف</label>
+      <label><input type="radio" name="q4" value="0"> نغسله بالمعطر</label>
+    </div>
+    <div class="buttons">
+      <button class="prev" onclick="prevPage()">⬅️ السابق</button>
+      <button class="next" onclick="nextPage()">التالي ➡️</button>
+    </div>
+  </div>
+
+  <!-- الصفحة 3 -->
+  <div class="page" id="page3">
+    <video controls id="v3"><source src="video3.mp4" type="video/mp4"></video>
+    <div class="question">5️⃣ ماذا نفعل أولاً عند حدوث حرق بسيط؟</div>
+    <div class="options">
+      <label><input type="radio" name="q5" value="1"> تبريده بالماء الجاري</label>
+      <label><input type="radio" name="q5" value="0"> وضع معجون أسنان</label>
+      <label><input type="radio" name="q5" value="0"> تغطيته مباشرة بقطعة قماش</label>
+    </div>
+    <div class="question">6️⃣ ماذا يجب تجنب فعله مع الحروق؟</div>
+    <div class="options">
+      <label><input type="radio" name="q6" value="1"> نزع الملابس الملتصقة</label>
+      <label><input type="radio" name="q6" value="0"> تبريد المكان</label>
+      <label><input type="radio" name="q6" value="0"> تغطيته بضماد نظيف</label>
+    </div>
+    <div class="buttons">
+      <button class="prev" onclick="prevPage()">⬅️ السابق</button>
+      <button class="next" onclick="checkAnswers()">إظهار النتيجة ✅</button>
+    </div>
+  </div>
+
+  <!-- صفحة النتيجة -->
+  <div class="page" id="resultPage">
+    <h2>🎯 النتيجة</h2>
+    <div id="result"></div>
+    <div class="buttons"><button class="home" onclick="goHome()">🏠 العودة للرئيسية</button></div>
+  </div>
+
+<script>
+let currentPage = 0;
+let studentName = "";
+let studentClass = "";
+
+showPage(currentPage);
+
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('page'+n).style.display = 'block';
+  stopAllVideos();
+}
+function nextPage() { if (currentPage < 3) { currentPage++; showPage(currentPage); } }
+function prevPage() { if (currentPage > 0) { currentPage--; showPage(currentPage); } }
+function goHome() { currentPage = 0; showPage(currentPage); }
+
+function startQuiz() {
+  studentName = document.getElementById("studentName").value.trim();
+  studentClass = document.getElementById("studentClass").value.trim();
+  if (studentName === "" || studentClass === "") {
+    alert("الرجاء إدخال الاسم والصف/الشعبة قبل البدء.");
+    return;
+  }
+  currentPage = 1;
+  showPage(currentPage);
+}
+
+function stopAllVideos() {
+  document.querySelectorAll("video").forEach(v => { v.pause(); v.currentTime = 0; });
+}
+
+function checkAnswers() {
+  let score = 0;
+  let total = 6;
+  for (let i = 1; i <= total; i++) {
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (selected && selected.value === "1") score++;
+  }
+  let message = "";
+  let imgSrc = "";
+  if (score >= 4) {
+    message = "👏 ممتاز! أجبت على أغلب الأسئلة بشكل صحيح.";
+    imgSrc = "2.jpg";
+  } else {
+    message = "🙂 حاول مرة أخرى لتتعلم أكثر.";
+    imgSrc = "3.jpg";
+  }
+  document.getElementById("result").innerHTML =
+    `الاسم: ${studentName}<br>الصف/الشعبة: ${studentClass}<br>نتيجتك: ${score} من ${total}<br>${message}<br><img src="${imgSrc}" alt="نتيجة">`;
+  currentPage = "resultPage";
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById('resultPage').style.display = 'block';
+
+  // ✅ إرسال النتائج إلى Google Form
+  sendToGoogleForms(studentName, studentClass, score, total);
+}
+
+function sendToGoogleForms(name, studentClass, score, total) {
+  const formURL = "https://docs.google.com/forms/d/e/1FAIpQLSd3acQYg3iONZVcl53dX24RkQzaJe044R4LqCLbhdv6wCnYnw/formResponse";
+  const data = new FormData();
+  data.append("entry.2067844381", name); // اسم الطالب
+  data.append("entry.492603287", `${studentClass} | ${score} من ${total}`); // الصف + النتيجة
+  fetch(formURL, { method: "POST", mode: "no-cors", body: data });
+}
+</script>
+
+</body>
+</html>
